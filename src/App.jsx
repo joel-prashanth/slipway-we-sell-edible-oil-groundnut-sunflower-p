@@ -1,28 +1,53 @@
 import { useState } from "react";
 
 export default function App() {
-  const [name, setName] = useState("");
   const [products, setProducts] = useState([]);
+  const [name, setName] = useState("");
+  const [type, setType] = useState("Tin");
+  const [unit, setUnit] = useState("Litre");
 
-  function addProduct(event) {
-    event.preventDefault();
+  function add(e) {
+    e.preventDefault();
     if (!name.trim()) return;
-    setProducts([...products, name.trim()]);
+    setProducts([...products, { name: name.trim(), type, unit }]);
     setName("");
   }
 
   return (
     <main>
       <h1>Products</h1>
-      <form onSubmit={addProduct}>
-        <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Product name" />
+      <form onSubmit={add}>
+        <label>
+          Product name{" "}
+          <input value={name} onChange={(e) => setName(e.target.value)} />
+        </label>
+        <label>
+          Type{" "}
+          <select value={type} onChange={(e) => setType(e.target.value)}>
+            {["Tin", "Pouch", "Loose"].map((t) => (
+              <option key={t}>{t}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Unit{" "}
+          <select value={unit} onChange={(e) => setUnit(e.target.value)}>
+            {["Litre", "Kg"].map((t) => (
+              <option key={t}>{t}</option>
+            ))}
+          </select>
+        </label>
         <button type="submit">Add product</button>
       </form>
-      <ul>
-        {products.map((p, i) => (
-          <li key={i}>{p}</li>
-        ))}
-      </ul>
+      {products.length > 0 && (
+        <ul>
+          {products.map((p, i) => (
+            <li key={i}>
+              {p.name} - {p.type} - {p.unit}
+            </li>
+          ))}
+        </ul>
+      )}
     </main>
   );
 }
